@@ -66,6 +66,10 @@ New-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Personalizatio
 New-ItemProperty -Path "HKU:\TempHive\Software\Microsoft\Windows\CurrentVersion\Policies\System" `
     -Name "WallpaperStyle" -PropertyType String -Value "2" -Force
 
+# Block Chrome extensions
+New-Item -Path "HKU:\TempHive\Software\Policies\Google\Chrome\ExtensionInstallBlocklist" -Force
+New-ItemProperty -Path "HKU:\TempHive\Software\Policies\Google\Chrome\ExtensionInstallBlocklist" `
+    -Name "1" -PropertyType String -Value "*" -Force
 
 New-Item -Path "HKU:\TempHive\Software\Policies\Microsoft\Edge" -Force | Out-Null
 New-ItemProperty -Path "HKU:\TempHive\Software\Policies\Microsoft\Edge" `
