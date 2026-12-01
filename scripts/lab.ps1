@@ -71,6 +71,10 @@ New-Item -Path "HKU:\TempHive\Software\Policies\Google\Chrome\ExtensionInstallBl
 New-ItemProperty -Path "HKU:\TempHive\Software\Policies\Google\Chrome\ExtensionInstallBlocklist" `
     -Name "1" -PropertyType String -Value "*" -Force
 
+# Set chrome language
+New-ItemProperty -Path "HKU:\TempHive\Software\Policies\Google\Chrome" `
+-Name "ApplicationLocaleValue" -PropertyType String -Value "pt-BR" -Force
+
 New-Item -Path "HKU:\TempHive\Software\Policies\Microsoft\Edge" -Force | Out-Null
 New-ItemProperty -Path "HKU:\TempHive\Software\Policies\Microsoft\Edge" `
     -Name "AllowDeletingBrowserHistory" -PropertyType DWord -Value 1 -Force
